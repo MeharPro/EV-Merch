@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EV Team Merch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e8eef8;
+      --muted: #aab4c3;
+      --accent: #5dd1ff;
+      --accent-2: #7ef29a;
+      --danger: #ff7575;
+      --btn: #2a2f3a;
+      --btn-hover: #353b49;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(1200px 800px at 10% 0%, #122 0%, #0f1115 45%, #0b0d12 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+    }
+    header {
+      padding: 32px 20px 12px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .product-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(93, 209, 255, 0.08);
+      border: 1px solid rgba(93, 209, 255, 0.22);
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+    .images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .shot {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 340px;
+      padding: 8px;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background:
+        radial-gradient(90% 40% at 50% 20%, rgba(255, 255, 255, 0.15), rgba(93, 209, 255, 0) 60%),
+        radial-gradient(90% 50% at 50% 120%, rgba(126, 242, 154, 0.10), rgba(126, 242, 154, 0) 60%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 22px),
+        linear-gradient(180deg, #0e1218, #0a0d12);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+    .price {
+      margin: 14px 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0;
+    }
+    .note.strong {
+      color: var(--danger);
+      font-weight: 600;
+    }
+    form {
+      display: grid;
+      gap: 10px;
+    }
+    label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    input, button {
+      font: inherit;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0f141c;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, select:focus {
+      border-color: rgba(93, 209, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(93, 209, 255, 0.15);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .btn {
+      padding: 12px 14px;
+      background: var(--btn);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: background 0.2s ease, transform 0.02s ease, border-color 0.2s ease;
+    }
+    .btn.primary {
+      background: linear-gradient(180deg, #2a2f3a, #222733);
+      border-color: rgba(93, 209, 255, 0.3);
+    }
+    .btn:hover {
+      background: var(--btn-hover);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EV Team Merch</h1>
+  </header>
+
+  <div class="container grid">
+    <section class="card">
+      <div class="product-title">
+        <div>
+          <div style="font-weight: 600; letter-spacing: 0.2px;">EV Team T‑Shirt</div>
+          <div class="price">$20</div>
+        </div>
+        <div class="badge">Pay in Cash</div>
+      </div>
+
+      <div class="images" id="images">
+        <div class="shot">
+          <img id="img-front" alt="Front of shirt" src="{{ front_src }}" />
+        </div>
+        <div class="shot">
+          <img id="img-back" alt="Back of shirt" src="{{ back_src }}" />
+        </div>
+      </div>
+
+      <p class="note">Pay in Cash once product received.</p>
+      <p class="note strong">You MUST pay once the product is delivered.</p>
+    </section>
+
+    <section class="card">
+      <form method="POST" action="{{ url_for('create_order') }}" id="order-form" autocomplete="on">
+        <div>
+          <label for="back_text">Back of shirt text (auto-updates preview)</label>
+          <input type="text" id="back_text" name="back_text" value="{{ default_back_text }}" maxlength="24" required />
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="full_name">Full name</label>
+            <input type="text" id="full_name" name="full_name" placeholder="Jane Doe" required />
+          </div>
+          <div>
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 555 123 4567" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+
+        <div>
+          <label for="size">Size</label>
+          <select id="size" name="size" required>
+            <option value="S">S — Small</option>
+            <option value="M" selected>M — Medium</option>
+            <option value="L">L — Large</option>
+            <option value="XL">XL — Extra Large</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Submit Order</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    EV Team — Simple merch pre-order. Images auto-update using your provided generator.
+  </footer>
+
+  <script>
+    // Utility: debounce
+    function debounce(fn, wait) {
+      let t;
+      return function(...args) {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), wait);
+      };
+    }
+
+    const backInput = document.getElementById('back_text');
+    const imgBack = document.getElementById('img-back');
+    const imgFront = document.getElementById('img-front');
+
+    // Transform to UPPERCASE as user types, but keep caret position natural
+    function toUpperPreserveCaret(el) {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      el.value = el.value.toUpperCase();
+      el.setSelectionRange(start, end);
+    }
+
+    const sendPreview = debounce(async function(value) {
+      if (!value) return;
+      try {
+        const res = await fetch('{{ url_for("preview") }}', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ back_text: value })
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.back_url) {
+          imgBack.src = data.back_url;
+        }
+        if (data.front_url && imgFront) {
+          imgFront.src = data.front_url;
+        }
+      } catch (err) {
+        // silent fail on preview
+      }
+    }, 200);
+
+    backInput.addEventListener('input', (e) => {
+      toUpperPreserveCaret(backInput);
+      sendPreview(backInput.value.trim());
+    });
+
+    // Trigger initial preview so latest/ reflects current input from default
+    window.addEventListener('DOMContentLoaded', () => {
+      if (backInput.value) {
+        sendPreview(backInput.value.trim());
+      }
+    });
+  </script>
+</body>
+</html>

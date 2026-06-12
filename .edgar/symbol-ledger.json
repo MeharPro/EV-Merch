@@ -1,0 +1,19 @@
+{
+  "1758586356402": [
+    {
+      "file": "/Users/meharkhanna/EV-Merch/app.py",
+      "name": "DB",
+      "kind": "class"
+    },
+    {
+      "file": "/Users/meharkhanna/EV-Merch/templates/index.html",
+      "name": "debounce",
+      "kind": "function"
+    },
+    {
+      "file": "/Users/meharkhanna/EV-Merch/templates/index.html",
+      "name": "toUpperPreserveCaret",
+      "kind": "function"
+    }
+  ]
+}

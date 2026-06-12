@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Sign In — EV Team Merch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e8eef8;
+      --muted: #aab4c3;
+      --accent: #5dd1ff;
+      --danger: #ff7575;
+      --btn: #2a2f3a;
+      --btn-hover: #353b49;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(1200px 800px at 10% 0%, #122 0%, #0f1115 45%, #0b0d12 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header {
+      padding: 32px 20px 12px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+    }
+    .container {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, button { font: inherit; }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #0f141c;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    input[type="password"]:focus {
+      border-color: rgba(93, 209, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(93, 209, 255, 0.15);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      padding: 12px 14px;
+      background: var(--btn);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: background 0.2s ease, transform 0.02s ease, border-color 0.2s ease;
+    }
+    .btn:hover { background: var(--btn-hover); border-color: rgba(255,255,255,0.12); }
+    .btn:active { transform: translateY(1px); }
+    .error {
+      margin: 8px 0 0;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EV Team Merch — Admin</h1>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <form method="POST" action="{{ url_for('admin') }}" autocomplete="off">
+        <div>
+          <label for="password">Admin password</label>
+          <input id="password" name="password" type="password" required />
+          {% if error %}
+            <div class="error">{{ error }}</div>
+          {% endif %}
+          <div class="muted">Access restricted. Unauthorized use is prohibited.</div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn">Sign in</button>
+          <a class="btn" href="{{ url_for('index') }}">Back to Home</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    EV Team — Admin Access
+  </footer>
+</body>
+</html>
